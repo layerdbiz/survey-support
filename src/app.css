@@ -1,0 +1,260 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin "@tailwindcss/forms" {
+	strategy: 'class';
+}
+
+.ball-left-animate {
+	animation: leftBall 8s ease-in-out infinite;
+	transform: none; /* Let animation control transform */
+}
+
+.ball-right-animate {
+	animation: rightBall 8s ease-in-out infinite;
+	transform: none; /* Let animation control transform */
+}
+
+/* Custom styles for Survey Support Inc. */
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	overscroll-behavior: none;
+}
+
+/* grid exactly matches the videoBox and fades out on all edges */
+.square-grid {
+	--ellipse: 90%;
+	--fade: 50%;
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(to right, rgba(0, 0, 0, 1) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(0, 0, 0, 1) 1px, transparent 1px);
+	background-size: 20px 20px;
+
+	mask-image: radial-gradient(
+		ellipse var(--ellipse) var(--ellipse) at center,
+		rgba(0, 0, 0, 1) 0%,
+		rgba(0, 0, 0, 0) calc(var(--fade))
+	);
+}
+
+.square-grid-yellow {
+	background-image:
+		radial-gradient(at top right, rgba(255, 255, 0, 0.95) 45%, rgba(255, 255, 0, 0) 75%),
+		radial-gradient(at bottom left, rgba(255, 255, 0, 0.95) 45%, rgba(255, 255, 0, 0) 75%),
+		linear-gradient(to right, rgba(0, 0, 0, 0.5) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 1px, transparent 1px);
+	background-size:
+		100% 100%,
+		100% 100%,
+		20px 20px,
+		20px 20px;
+}
+
+.container {
+	@apply mx-auto max-w-6xl px-4 w-[unset];
+}
+
+.balls {
+	@apply -z-1 absolute top-0 left-0 size-64 scale-125 aspect-square rounded-full blur-2xl transition duration-1000;
+
+	&:where(.ball-left) {
+		@apply bg-blue-500;
+		translate: var(--leftBall-start); /* Set initial position */
+	}
+
+	&:where(.ball-right) {
+		@apply bg-yellow-300;
+		translate: var(--rightBall-start); /* Set initial position */
+	}
+
+	/* Left Ball (x,y) */
+	--leftBall-start: 0 0;
+	--leftBall-down: 0 75%;
+	--leftBall-right: 175% 75%;
+	--leftBall-up: 175% 0;
+	--leftBall-left: 0 0;
+
+	/* Right Ball (x,y) */
+	--rightBall-start: 175% 75%;
+	--rightBall-up: 175% 0;
+	--rightBall-left: 0 0;
+	--rightBall-down: 0 75%;
+	--rightBall-right: 175% 75%;
+}
+
+/* Animation for moving gradients */
+@keyframes leftBall {
+	0% {
+		translate: var(--leftBall-start); /* start */
+	}
+	25% {
+		translate: var(--leftBall-down); /* down */
+		scale: 1.75;
+	}
+	50% {
+		translate: var(--leftBall-right); /* right */
+		scale: 1.25;
+	}
+	75% {
+		translate: var(--leftBall-up); /* up */
+		scale: 1.5;
+	}
+	100% {
+		translate: var(--leftBall-left); /* down */
+	}
+}
+
+@keyframes rightBall {
+	0% {
+		translate: var(--rightBall-start); /* start */
+	}
+	25% {
+		translate: var(--rightBall-up); /* up */
+		scale: 1.75;
+	}
+	50% {
+		translate: var(--rightBall-left); /* left */
+		scale: 1.25;
+	}
+	75% {
+		translate: var(--rightBall-down); /* down */
+		scale: 1.5;
+	}
+	100% {
+		translate: var(--rightBall-right); /* right */
+	}
+}
+
+.ball-left-animate {
+	animation: leftBall 3.5s 1s cubic-bezier(0, 0, 0, 1.75) infinite forwards;
+}
+
+.ball-right-animate {
+	animation: rightBall 3.5s 1s cubic-bezier(0, 0, 0, 1.75) infinite forwards;
+}
+
+.ball-paused {
+	animation-play-state: paused;
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.fade-in-up {
+	animation: fadeInUp 0.6s ease-out;
+}
+
+/* Section heading styles */
+.section-heading {
+	@apply text-black font-extrabold mt-10 py-4 text-4xl md:text-5xl;
+}
+
+/* Global header styles - black for most headers */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: #000000 !important; /* Black */
+}
+
+/* Side headings (h3) should remain blue */
+.side-heading,
+h3.side-heading {
+	color: #1e3a8a !important; /* Blue for side headings */
+}
+
+/* Override for headers that should remain white (in hero, header nav, etc.) */
+.text-white h1,
+.text-white h2,
+.text-white h3,
+.text-white h4,
+.text-white h5,
+.text-white h6,
+header h1,
+header h2,
+header h3,
+header h4,
+header h5,
+header h6,
+.hero-text h1,
+.hero-text h2,
+.hero-text h3,
+.hero-text h4,
+.hero-text h5,
+.hero-text h6 {
+	color: white !important;
+}
+
+/* Light grey underline for all section headers */
+.section-underline {
+	@apply w-20 rounded mx-auto my-2 h-1.25 bg-black/25;
+}
+
+/* Card hover effects */
+.card-hover {
+	transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+	transform: translateY(-5px);
+	box-shadow:
+		0 20px 25px -5px rgba(0, 0, 0, 0.1),
+		0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Button styles */
+.btn-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.75rem 1.5rem;
+	border: 1px solid transparent;
+	font-size: 1rem;
+	font-weight: 500;
+	border-radius: 0.5rem;
+	box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+	transition: all 0.2s ease;
+}
+
+.btn-secondary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.75rem 1.5rem;
+	border: 1px solid transparent;
+	font-size: 1rem;
+	font-weight: 500;
+	border-radius: 0.5rem;
+	box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+	color: black;
+	background-color: white;
+	transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+	background-color: #f3f4f6;
+}
+
+/* Animation delays */
+.animation-delay-2000 {
+	animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+	animation-delay: 4s;
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "./.vnow/vnow.schema.json",
+  "docs": false,
+  "gitignore": false,
+  "settings": [
+    "vscode"
+  ],
+  "source": [
+    "sveltejs/cli/documentation/docs",
+    "sveltejs/svelte/documentation/docs",
+    "sveltejs/kit/documentation/docs",
+    "sveltejs/vite-plugin-svelte",
+    "tailwindlabs/tailwindcss.com/src/docs",
+    "microsoft/TypeScript-wiki",
+    "https://github.com/surjithctly/web3forms-docs/tree/main"
+  ]
+}
