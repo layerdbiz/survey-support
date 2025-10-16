@@ -62,7 +62,7 @@
 			{/if}
 		{:catch error}
 			<div class="text-center py-12">
-				<p class="text-red-500">Error loading clients: {error.message}</p>
+				<p class="text-red-500">Error loading the clients: {error.message}</p>
 			</div>
 		{/await}
 	</div>
